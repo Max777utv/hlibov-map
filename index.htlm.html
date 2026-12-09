@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Леонід Глібов — інтерактивна ментальна карта</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f6f3;color:#20352e;padding:24px}
+.wrap{max-width:1000px;margin:auto}
+header{background:linear-gradient(135deg,#17483c,#38836b);color:white;text-align:center;padding:28px 18px;border-radius:20px;margin-bottom:20px}
+header h1{margin:8px 0;font-size:clamp(25px,5vw,38px)}
+header p{margin:6px 0}
+.hint{text-align:center;color:#52675e;margin:12px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
+.card{border:2px solid #d5e5dc;border-radius:15px;background:white;padding:17px;text-align:left;cursor:pointer;color:#20352e;transition:.2s}
+.card:hover,.card[aria-expanded=true]{border-color:#38836b;background:#edf7f1;transform:translateY(-2px)}
+.icon{font-size:28px;display:block;margin-bottom:7px}
+.card strong{font-size:18px}
+.card small{display:block;color:#61736a;margin-top:5px;font-size:13px}
+#details{display:none;background:white;border-left:6px solid #38836b;border-radius:12px;padding:20px;margin:18px 0;line-height:1.65;box-shadow:0 3px 12px #183d3010}
+#details.show{display:block}
+#details h2{margin-top:0;color:#205a48}
+.timeline,.sources{background:white;border-radius:15px;padding:19px;margin-top:17px}
+.timeline h2,.sources h2{margin-top:0}
+.timeline ul{padding-left:22px;line-height:1.8}
+.sources a{color:#176c51}
+.sources li{margin:10px 0}
+footer{text-align:center;color:#718078;font-size:13px;margin:22px 0 5px}
+@media(max-width:500px){body{padding:12px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div style="font-size:42px">📚 🌿 ✒️</div>
+  <h1>Леонід Глібов</h1>
+  <p><b>1827–1893</b> · український байкар і поет</p>
+  <p>Інтерактивна ментальна карта</p>
+</header>
+<p class="hint">Натискай на картки, щоб відкрити інформацію 👇</p>
+
+<main class="grid" aria-label="Розділи ментальної карти">
+  <button class="card" data-key="bio" aria-expanded="false"><span class="icon">👤</span><strong>1. Біографія</strong><small>Життя письменника</small></button>
+  <button class="card" data-key="education" aria-expanded="false"><span class="icon">🎓</span><strong>2. Освіта і робота</strong><small>Навчання та професія</small></button>
+  <button class="card" data-key="works" aria-expanded="false"><span class="icon">📖</span><strong>3. Творчість</strong><small>Байки та вірші</small></button>
+  <button class="card" data-key="themes" aria-expanded="false"><span class="icon">💡</span><strong>4. Теми творів</strong><small>Що висміював автор</small></button>
+  <button class="card" data-key="facts" aria-expanded="false"><span class="icon">⭐</span><strong>5. Цікаві факти</strong><small>Цікаве про Глібова</small></button>
+  <button class="card" data-key="legacy" aria-expanded="false"><span class="icon">🏆</span><strong>6. Значення творчості</strong><small>Літературна спадщина</small></button>
+</main>
+
+<section id="details" aria-live="polite">
+  <h2 id="detail-title"></h2>
+  <div id="detail-text"></div>
+</section>
+
+<section class="timeline">
+  <h2>🗓️ Основні дати життя</h2>
+  <ul>
+    <li><b>1827</b> — народився 5 березня в селі Веселий Поділ на Полтавщині.</li>
+    <li><b>1840-ві роки</b> — навчався в Полтавській гімназії.</li>
+    <li><b>1849–1855</b> — навчався в Ніжинському ліцеї.</li>
+    <li><b>1863</b> — вийшла збірка «Байки Леоніда Глібова».</li>
+    <li><b>1893</b> — помер 10 листопада в Чернігові.</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <h2>🔗 Корисні джерела</h2>
+  <ul>
+    <li><a href="https://uk.wikisource.org/wiki/Автор:Леонід_Глібів" target="_blank" rel="noopener">Твори Леоніда Глібова — Вікіджерела</a></li>
+    <li><a href="https://www.nibu.kyiv.ua/" target="_blank" rel="noopener">Національна історична бібліотека України</a></li>
+    <li><a href="https://uk.wikipedia.org/wiki/Глібов_Леонід_Іванович" target="_blank" rel="noopener">Біографічна довідка про Леоніда Глібова</a></li>
+  </ul>
+</section>
+<footer>Навчальний проєкт з української літератури · 9 клас</footer>
+</div>
+
+<script>
+const info = {
+ bio: {
+  title:"👤 Біографія",
+  text:"Леонід Іванович Глібов — український поет, байкар і письменник. Народився 5 березня 1827 року в селі Веселий Поділ на Полтавщині. Помер 10 листопада 1893 року в Чернігові."
+ },
+ education: {
+  title:"🎓 Освіта і робота",
+  text:"• Навчався в Полтавській гімназії та Ніжинському ліцеї.<br>• Працював учителем.<br>• Викладав географію в Чернігівській гімназії.<br>• Редагував газету «Черниговский листок»."
+ },
+ works: {
+  title:"📖 Творчість",
+  text:"Глібов написав понад 100 байок, ліричні вірші, загадки та твори для дітей.<br><br><b>Відомі байки:</b> «Щука», «Жаба й Віл», «Муха й Бджола», «Вовк та Ягня», «Лебідь, Щука і Рак».<br><br><b>Відомі вірші:</b> «Журба», «Зіронька», «Вечір»."
+ },
+ themes: {
+  title:"💡 Теми творів",
+  text:"• Несправедливість і беззаконня.<br>• Лінощі та байдужість.<br>• Хитрість і лицемірство.<br>• Пихатість і заздрість.<br>• Чесність, працьовитість і людяність.<br><br>За допомогою образів тварин автор показував людські характери та недоліки суспільства."
+ },
+ facts: {
+  title:"⭐ Цікаві факти",
+  text:"• Один із найвідоміших українських байкарів XIX століття.<br>• Мав псевдонім «Дідусь Кенир».<br>• У дитинстві його називали Льоликом.<br>• Любив природу та квіти.<br>• Його байки мають повчальний зміст."
+ },
+ legacy: {
+  title:"🏆 Значення творчості",
+  text:"Леонід Глібов зробив великий внесок у розвиток української літератури. Він розвинув жанр байки, висміював людські вади та навчав читачів бути чесними, справедливими й працьовитими. Його твори вивчають у школах і сьогодні."
+ }
+};
+const buttons = document.querySelectorAll(".card");
+const panel = document.getElementById("details");
+buttons.forEach(button => {
+ button.addEventListener("click", () => {
+  const wasOpen = button.getAttribute("aria-expanded") === "true";
+  buttons.forEach(b => b.setAttribute("aria-expanded","false"));
+  if (wasOpen) { panel.classList.remove("show"); return; }
+  button.setAttribute("aria-expanded","true");
+  const item = info[button.dataset.key];
+  document.getElementById("detail-title").textContent = item.title;
+  document.getElementById("detail-text").innerHTML = item.text;
+  panel.classList.add("show");
+  panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+ });
+});
+</script>
+</body>
+</html>
